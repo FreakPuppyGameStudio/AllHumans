@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AllHumans by Team PD | Santiago Morales</title>
+    <style>
+        :root {
+            --primary-color: #4a4a4a; /* Gris elegante */
+            --dark-color: #2c2c2c;
+            --medium-gray: #757575;
+            --light-gray: #f5f5f5;
+            --border-gray: #e0e0e0;
+            --white: #ffffff;
+            --accent-gold: #d4af37; /* Oro mate para resaltar liderazgo */
+            --kofi-color: #29abe0;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            color: var(--dark-color);
+            background-color: var(--white);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* NAVEGACIÓN */
+        nav {
+            padding: 15px 5%;
+            background: var(--white);
+            border-bottom: 1px solid var(--border-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .logo { font-size: 1.4rem; font-weight: 800; color: var(--dark-color); letter-spacing: -1px; }
+        nav .logo span { color: var(--medium-gray); font-weight: 300; }
+        nav ul { list-style: none; display: flex; margin: 0; padding: 0; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { text-decoration: none; color: var(--medium-gray); font-weight: 500; transition: 0.3s; font-size: 0.9rem; }
+        nav ul li a:hover { color: var(--dark-color); }
+
+        /* HERO / INICIO */
+        .hero {
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: var(--light-gray);
+            padding: 0 10%;
+        }
+
+        .hero h1 { font-size: 3.8rem; margin-bottom: 15px; color: var(--dark-color); letter-spacing: -2px; }
+        .hero p { font-size: 1.2rem; max-width: 750px; color: var(--medium-gray); font-weight: 400; }
+        
+        .stats-bar {
+            display: flex;
+            gap: 20px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stat-item { background: var(--white); padding: 25px 35px; border-radius: 4px; border: 1px solid var(--border-gray); transition: 0.3s; }
+        .stat-item:hover { border-color: var(--dark-color); }
+        .stat-number { display: block; font-size: 1.8rem; font-weight: 700; color: var(--dark-color); }
+
+        /* CONTENEDOR GENERAL */
+        .container { max-width: 1100px; margin: auto; padding: 90px 20px; }
+        h2 { font-size: 2.2rem; text-align: center; margin-bottom: 50px; color: var(--dark-color); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        h2::after { content: ''; display: block; width: 40px; height: 3px; background: var(--dark-color); margin: 20px auto; }
+
+        /* INFORMACIÓN */
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .info-box { padding: 20px; border-top: 2px solid var(--light-gray); transition: 0.3s; }
+        .info-box h3 { font-size: 1.1rem; color: var(--dark-color); text-transform: uppercase; }
+        .info-box p { color: var(--medium-gray); font-size: 0.95rem; }
+        .info-box:hover { border-top-color: var(--dark-color); }
+
+        /* NUESTRA CAMPAÑA */
+        .campaign-section { background-color: #fafafa; border-top: 1px solid var(--border-gray); border-bottom: 1px solid var(--border-gray); }
+        .video-container { margin: 40px auto; max-width: 900px; background: #000; line-height: 0; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        video { width: 100%; height: auto; }
+
+        .assets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 50px; }
+        .asset-card { background: var(--white); border: 1px solid var(--border-gray); overflow: hidden; }
+        .asset-card img { width: 100%; height: 350px; object-fit: contain; filter: grayscale(100%); transition: 0.5s; background: #fdfdfd; }
+        .asset-card:hover img { filter: grayscale(0%); }
+        .asset-desc { padding: 20px; border-top: 1px solid var(--border-gray); }
+
+        /* RECOMENDADAS */
+        .rec-card { border-left: 4px solid var(--light-gray); padding-left: 30px; margin-bottom: 40px; }
+        .rec-tag { font-size: 0.75rem; font-weight: 700; color: var(--medium-gray); text-transform: uppercase; letter-spacing: 1px; }
+        .rec-card h3 { margin: 5px 0; color: var(--dark-color); }
+        .rec-card p { color: var(--medium-gray); margin-top: 10px; }
+
+        /* DONACIONES */
+        .donate-section { background: var(--dark-color); color: var(--white); padding: 70px 20px; text-align: center; margin: 40px 0; }
+        .donate-section h2 { color: var(--white); }
+        .donate-section h2::after { background: var(--white); }
+        .kofi-button { background-color: var(--white); color: var(--dark-color); padding: 15px 40px; text-decoration: none; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; gap: 10px; transition: 0.3s; text-transform: uppercase; }
+        .kofi-button:hover { background-color: var(--light-gray); transform: translateY(-3px); }
+
+        /* CONTACTO */
+        .contact-card { text-align: center; border: 1px solid var(--border-gray); padding: 60px 20px; }
+        .contact-card a { color: var(--dark-color); font-size: 1.5rem; text-decoration: underline; font-weight: 700; }
+        
+        /* CRÉDITOS */
+        .credits { background: var(--light-gray); color: var(--dark-color); padding: 80px 20px; text-align: center; border-top: 1px solid var(--border-gray); }
+        .leader { font-size: 1.6rem; color: var(--dark-color); font-weight: 800; display: block; margin-bottom: 5px; letter-spacing: -1px; }
+        .team-tag { color: var(--medium-gray); font-weight: 400; margin-bottom: 20px; display: block; }
+
+        footer { background: var(--white); color: #bbb; text-align: center; padding: 30px; font-size: 0.8rem; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">AllHumans <span>by Team PD</span></div>
+    <ul>
+        <li><a href="#inicio">INICIO</a></li>
+        <li><a href="#info">IDENTIDAD</a></li>
+        <li><a href="#campaña">CAMPAÑA</a></li>
+        <li><a href="#recomendaciones">REFERENCIAS</a></li>
+        <li><a href="#donaciones">APOYAR</a></li>
+        <li><a href="#contacto">CONTACTO</a></li>
+    </ul>
+</nav>
+
+<header class="hero" id="inicio">
+    <h1>AllHumans by Team PD</h1>
+    <p>Un movimiento independiente liderado por <strong>ex estudiantes del Instituto D'Amicis</strong>. Redefiniendo la conciencia social a través del diseño y la empatía colectiva.</p>
+    
+    <div class="stats-bar">
+        <div class="stat-item"><span class="stat-number">33%</span><p>Exclusión Juvenil</p></div>
+        <div class="stat-item"><span class="stat-number">TEAM PD</span><p>Independencia Social</p></div>
+        <div class="stat-item"><span class="stat-number">100%</span><p>Humanidad</p></div>
+    </div>
+</header>
+
+<div class="container" id="info">
+    <h2>Nuestra Identidad</h2>
+    <div class="info-grid">
+        <div class="info-box">
+            <h3>El Origen</h3>
+            <p>Team PD nace en las aulas del Instituto D'Amicis. Lo que comenzó como un proyecto escolar hoy es una plataforma independiente de ex alumnos comprometidos con el cambio real.</p>
+        </div>
+        <div class="info-box">
+            <h3>La Visión</h3>
+            <p>Abordamos la discriminación desde una perspectiva analítica. Datos indican que el 40% de las minorías experimentan tratos injustos; nosotros convertimos esos datos en acción visual.</p>
+        </div>
+        <div class="info-box">
+            <h3>El Objetivo</h3>
+            <p>Humanizar la estadística. Buscamos que cada material gráfico sea un espejo de la dignidad humana, eliminando los sesgos de clase, raza y género.</p>
+        </div>
+    </div>
+</div>
+
+<div class="campaign-section" id="campaña">
+    <div class="container">
+        <h2>Material de Campaña</h2>
+        <p style="text-align: center; color: var(--medium-gray);">Producción oficial y dirección creativa por Team PD.</p>
+        
+        <div class="video-container">
+            <video controls>
+                <source src="assets/video_campana.mp4" type="video/mp4">
+                Tu navegador no soporta la reproducción de video.
+            </video>
+        </div>
+
+        <div class="assets-grid">
+            <div class="asset-card">
+                <img src="assets/poster1.png" alt="Poster 1">
+                <div class="asset-desc"><strong>Conexión</strong><p>Humanidad compartida sin fronteras.</p></div>
+            </div>
+            <div class="asset-card">
+                <img src="assets/poster2.png" alt="Poster 2">
+                <div class="asset-desc"><strong>Justicia</strong><p>Equidad racial sistémica.</p></div>
+            </div>
+            <div class="asset-card">
+                <img src="assets/poster3.png" alt="Poster 3">
+                <div class="asset-desc"><strong>Inclusión</strong><p>Espacios de seguridad total.</p></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container" id="recomendaciones">
+    <h2>Campañas de Referencia</h2>
+    <div class="rec-card">
+        <span class="rec-tag">Social / Equidad</span>
+        <h3>HeForShe - ONU Mujeres</h3>
+        <p>Referente mundial que integra a hombres como aliados estratégicos. Su enfoque demuestra que la igualdad de género es un beneficio estructural para toda la humanidad.</p>
+    </div>
+    <div class="rec-card">
+        <span class="rec-tag">Visual / Identidad</span>
+        <h3>Love Has No Labels</h3>
+        <p>Una campaña que utiliza la simplicidad visual para exponer prejuicios implícitos, recordándonos que la esencia humana es universal e indivisible.</p>
+    </div>
+</div>
+
+<div class="donate-section" id="donaciones">
+    <div class="container" style="padding: 0;">
+        <h2>Apoya la Iniciativa</h2>
+        <p style="color: #bbb; max-width: 600px; margin: 0 auto 30px;">Tus contribuciones permiten que AllHumans by Team PD continúe produciendo material de impacto social de forma independiente.</p>
+        <a href="https://ko-fi.com/creacarti" target="_blank" class="kofi-button">
+            ☕ Apoyar en Ko-fi
+        </a>
+    </div>
+</div>
+
+<div class="container" id="contacto">
+    <div class="contact-card">
+        <h2>Contacto Directo</h2>
+        <p style="color: var(--medium-gray); margin-bottom: 30px;">Para colaboraciones o implementación de materiales:</p>
+        <a href="mailto:santimoraitz68@gmail.com">santimoraitz68@gmail.com</a>
+    </div>
+</div>
+
+<div class="credits">
+    <span class="leader">SANTIAGO MORALES ITZCOATL</span>
+    <span class="team-tag">Líder de Proyecto Social | Team PD</span>
+    <p style="font-size: 0.9rem; color: var(--medium-gray);">
+        Oliver Vasquez Gomez — Estrategia Visual<br>
+        Pablo López Castro — Desarrollo de Contenido
+    </p>
+    <p style="margin-top: 30px; font-size: 0.8rem; font-weight: 700; color: var(--medium-gray); border-top: 1px solid var(--border-gray); display: inline-block; padding-top: 20px;">
+        EX ALUMNOS DEL INSTITUTO D'AMICIS
+    </p>
+</div>
+
+<footer>
+    <p>© 2026 ALLHUMANS BY TEAM PD | MÉRIDA, MÉXICO</p>
+</footer>
+
+</body>
+</html>
